@@ -20,15 +20,45 @@
         body { margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; background-color: var(--bg-body); background-image: radial-gradient(circle at 50% -20%, #1a222d 0%, var(--bg-body) 80%); color: white; overflow-x: hidden; }
 
         /* --- HEADER --- */
-        .header-top { display: flex; align-items: center; justify-content: space-between; padding: 25px 80px; background: rgba(0,0,0,0.4); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .header-top { display: flex; align-items: center; justify-content: space-between; padding: 25px 80px; background: rgba(0,0,0,0.4); border-bottom: 1px solid rgba(255,255,255,0.05); backdrop-filter: blur(10px); }
         .header-btn { display: flex; align-items: center; gap: 15px; padding: 10px 20px; border-radius: 12px; border: 2px solid transparent; transition: 0.3s; cursor: pointer; text-decoration: none; color: white; }
         .header-btn:hover { border-color: var(--purple-main); background: rgba(138, 43, 226, 0.1); }
         .header-info-text { display: flex; flex-direction: column; }
         .header-info-text span { font-size: 15px; font-weight: 800; }
         .header-info-text small { color: var(--gold); font-weight: 700; font-size: 11px; margin-top: 4px; display: flex; align-items: center; gap: 5px; }
-        .square-frame { width: 65px; height: 65px; background: #1c2026; border-radius: 10px; display: flex; align-items: center; justify-content: center; border: 2px solid rgba(255,255,255,0.1); }
-        .square-frame img { width: 45px; border-radius: 4px; }
+        .square-frame { width: 65px; height: 65px; background: #1c2026; border-radius: 10px; display: flex; align-items: center; justify-content: center; border: 2px solid rgba(255,255,255,0.1); overflow: hidden; }
+        .square-frame img { width: 100%; height: 100%; object-fit: cover; }
         #cart-btn-header { display: none; }
+
+        /* --- BARRA DE NAVEGACIÓN ESTILO APPLE (VIDRIO) --- */
+        .apple-nav-container { max-width: 1200px; margin: 20px auto 30px; padding: 0 20px; box-sizing: border-box; }
+        .apple-nav-title { font-size: 22px; font-weight: 900; color: white; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .apple-nav { display: flex; gap: 10px; width: 100%; padding: 8px; border-radius: 20px;
+            background: rgba(0, 0, 0, 0.4); 
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            box-sizing: border-box; }
+        
+        .nav-btn { flex: 1; min-width: 0; height: 55px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 15px; text-decoration: none; border-radius: 14px; box-sizing: border-box;
+            background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); color: white; font-weight: 700; font-size: 14px; }
+        
+        .nav-btn:hover { transform: scale(1.03); background: rgba(255, 255, 255, 0.15); }
+        .nav-btn img { width: 24px; height: 24px; object-fit: contain; flex-shrink: 0; }
+        
+        /* Acordeón de la barra de Apple */
+        .nav-dropdown { flex: 1; min-width: 0; border-radius: 14px; overflow: hidden; box-sizing: border-box;
+            background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: height 0.3s ease; height: 55px; }
+        .nav-dropdown-header { height: 55px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 15px; cursor: pointer; color: white; font-weight: 700; font-size: 14px; }
+        .nav-dropdown-header:hover { background: rgba(255, 255, 255, 0.05); }
+        .nav-dropdown-header img { width: 24px; height: 24px; object-fit: contain; flex-shrink: 0; }
+        .nav-dropdown-content { display: none; flex-direction: column; background: rgba(0,0,0,0.4); border-top: 1px solid rgba(255,255,255,0.05); }
+        .nav-dropdown-content a { padding: 12px; color: #ccc; text-decoration: none; font-weight: 600; font-size: 13px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.05); transition: 0.2s; }
+        .nav-dropdown-content a:hover { color: white; background: rgba(255,255,255,0.05); }
 
         /* --- LAYOUT --- */
         .store-grid { max-width: 1200px; margin: 0 auto 100px; display: grid; grid-template-columns: 350px 1fr; gap: 30px; padding: 0 20px; }
@@ -55,8 +85,8 @@
         .donor-name { font-size: 14px; font-weight: 800; color: white; display: block; margin-top: 2px; }
 
         /* --- CESTA --- */
-        .cart-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: none; z-index: 2999; }
-        .cart-drawer { position: fixed; top: 0; right: -420px; width: 420px; height: 100%; background: #0e1014; z-index: 3000; transition: 0.4s; box-shadow: -10px 0 30px rgba(0,0,0,0.5); display: flex; flex-direction: column; }
+        .cart-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: none; z-index: 2999; backdrop-filter: blur(5px); }
+        .cart-drawer { position: fixed; top: 0; right: -420px; width: 420px; max-width: 100vw; height: 100%; background: #0e1014; z-index: 3000; transition: 0.4s; box-shadow: -10px 0 30px rgba(0,0,0,0.5); display: flex; flex-direction: column; }
         .cart-drawer.active { right: 0; }
         .cart-header { background: linear-gradient(135deg, var(--purple-main), var(--purple-dark)); padding: 40px 30px; color: white; position: relative; }
         .close-cart { position: absolute; top: 15px; right: 20px; cursor: pointer; font-size: 22px; opacity: 0.7; }
@@ -66,49 +96,102 @@
         /* --- PRODUCTOS --- */
         .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
         .product-card { background: #111; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); transition: 0.3s; display: flex; flex-direction: column; position: relative; }
-        .product-card:hover { transform: translateY(-5px); border-color: var(--purple-main); }
+        .product-card:hover { transform: translateY(-5px); border-color: var(--purple-main); box-shadow: 0 10px 30px rgba(138,43,226,0.15); }
         .product-img-container { padding: 40px; text-align: center; background: radial-gradient(circle, rgba(138,43,226,0.12) 0%, transparent 70%); }
         .product-img-container img { width: 140px; height: 140px; object-fit: contain; }
         .product-info { padding: 25px; flex: 1; display: flex; flex-direction: column; background: var(--bg-panel); border-top: 1px solid rgba(255,255,255,0.05); }
         .product-title { font-size: 18px; font-weight: 900; text-align: center; text-transform: uppercase; margin: 0 0 15px; }
         .product-price { background: rgba(0,0,0,0.5); padding: 10px 20px; border-radius: 5px; font-weight: 900; color: var(--gold); margin: 0 auto 20px; font-size: 20px; border: 1px solid rgba(255,255,255,0.05); }
-        .buy-btn { background: var(--green-buy); color: black; border: none; padding: 14px; border-radius: 8px; width: 100%; font-weight: 900; cursor: pointer; text-transform: uppercase; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.2s; }
+        .buy-btn { background: var(--green-buy); color: black; border: none; padding: 14px; border-radius: 8px; width: 100%; font-weight: 900; cursor: pointer; text-transform: uppercase; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.2s; text-decoration: none; box-sizing: border-box; font-family: inherit; }
+        .buy-btn:hover { filter: brightness(1.1); box-shadow: 0 0 15px rgba(46, 204, 113, 0.3); transform: scale(1.02); }
         .desc-item { background: rgba(255,255,255,0.01); margin-top: 10px; padding: 12px; border-radius: 6px; font-size: 12px; color: #999; display: flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,0.02); }
 
-        #nickModal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); display: none; align-items: center; justify-content: center; z-index: 4000; }
-        .modal-content { background: #111; padding: 50px 40px; border-radius: 15px; width: 450px; text-align: center; border: 1px solid rgba(255,255,255,0.05); }
+        #nickModal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); display: none; align-items: center; justify-content: center; z-index: 4000; backdrop-filter: blur(5px); }
+        .modal-content { background: #111; padding: 50px 40px; border-radius: 15px; width: 450px; max-width: 90%; text-align: center; border: 1px solid rgba(255,255,255,0.05); animation: modalFade 0.4s ease-out; }
+        @keyframes modalFade { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
         .input-row { background: #080808; border: 2px solid #222; border-radius: 8px; display: flex; align-items: center; padding: 5px 15px; width: 85%; margin: 0 auto 25px; transition: 0.3s; }
         .modal-input { background: transparent; border: none; color: white; font-size: 16px; font-weight: 600; width: 100%; padding: 15px 0; outline: none; font-family: inherit; }
-        .modal-btn { background: var(--gold-gradient); color: #111; padding: 18px 0; width: 92%; border: none; border-radius: 8px; font-weight: 900; cursor: pointer; text-transform: uppercase; margin: 0 auto; display: flex; align-items: center; justify-content: center; }
+        .modal-btn { background: var(--gold-gradient); color: #111; padding: 18px 0; width: 92%; border: none; border-radius: 8px; font-weight: 900; cursor: pointer; text-transform: uppercase; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-family: inherit; transition: 0.3s; }
+        .modal-btn:hover { filter: brightness(1.1); transform: scale(1.02); }
 
-        @media (max-width: 900px) { .header-top { padding: 20px; flex-direction: column; gap: 20px; } .store-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 900px) { 
+            .header-top { padding: 20px; flex-direction: column; gap: 20px; } 
+            .store-grid { grid-template-columns: 1fr; } 
+            .items-grid { grid-template-columns: 1fr; }
+            .cart-drawer { width: 100%; right: -100%; }
+            .apple-nav { flex-wrap: wrap; }
+            .nav-btn, .nav-dropdown { min-width: 45%; }
+        }
     </style>
 </head>
 <body>
 
     <header class="header-top">
         <div class="header-btn" onclick="openNick()">
-            <div class="square-frame"><img src="https://mc-heads.net/avatar/Steve/45" id="user-avatar" alt="Avatar"></div>
+            <div class="square-frame"><img src="https://mc-heads.net/avatar/Steve/45" id="user-avatar" alt="Avatar" loading="lazy"></div>
             <div class="header-info-text">
                 <span id="user-greeting">Comprando como <strong>Invitado</strong></span>
                 <small id="user-action"><svg width="12" viewBox="0 0 24 24" fill="currentColor"><path d="M10 17l5-5-5-5v10z"/></svg> Inicia sesión para comprar</small>
             </div>
         </div>
-        <div class="header-center"><a href="../index.html"><img src="../logo.png" alt="Logo" style="max-width: 140px;"></a></div>
+        <div class="header-center"><a href="../"><img src="../logo.png" alt="Logo" style="max-width: 140px;"></a></div>
         <div class="header-btn" id="cart-btn-header" onclick="toggleCart()">
             <div class="header-info-text" style="text-align: right; margin-right: 15px;"><span>VER CESTA</span><small>Tu cesta de compra</small></div>
             <div class="square-frame" style="border-color: var(--purple-main);"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg></div>
         </div>
     </header>
 
+    <!-- BARRA DE VIDRIO ESTILO APPLE -->
+    <div class="apple-nav-container">
+        <div class="apple-nav">
+            <!-- Botón Inicio -->
+            <a href="../" class="nav-btn">
+                <img src="../tierra.png"> Inicio
+            </a>
+            <!-- Botón Ofertas -->
+            <a href="../ofertas-exclusivas/" class="nav-btn">
+                <img src="../ofertas.png"> Ofertas
+            </a>
+            <!-- Botón Rangos (Acordeón) -->
+            <div class="nav-dropdown" style="height: 55px;">
+                <div onclick="var m=this.nextElementSibling; var c=this.parentElement; if(m.style.display==='none'){m.style.display='flex';c.style.height='auto';}else{m.style.display='none';c.style.height='55px';}" class="nav-dropdown-header">
+                    <img src="../rangos.png"> 
+                    <span style="flex-grow: 1; text-align: center;">Rangos</span>
+                    <span style="font-size: 10px;">▼</span>
+                </div>
+                <div class="nav-dropdown-content">
+                    <a href="#">Permanentes</a>
+                    <a href="../rangos-temporales/">Temporales</a>
+                </div>
+            </div>
+            <!-- Botón Survival (Acordeón) -->
+            <div class="nav-dropdown" style="height: 55px;">
+                <div onclick="var m=this.nextElementSibling; var c=this.parentElement; if(m.style.display==='none'){m.style.display='flex';c.style.height='auto';}else{m.style.display='none';c.style.height='55px';}" class="nav-dropdown-header">
+                    <img src="../survival.png"> 
+                    <span style="flex-grow: 1; text-align: center;">Survival</span>
+                    <span style="font-size: 10px;">▼</span>
+                </div>
+                <div class="nav-dropdown-content">
+                    <a href="../comandos/">Comandos</a>
+                    <a href="../kits/">Kits</a>
+                    <a href="../llaves/">Llaves</a>
+                </div>
+            </div>
+            <!-- Botón Regalos -->
+            <a href="../regalos/" class="nav-btn">
+                <img src="../regalos.png"> Regalos
+            </a>
+        </div>
+    </div>
+
     <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
     <div class="cart-drawer" id="cartDrawer">
         <div class="cart-header">
             <div class="close-cart" onclick="toggleCart()">✕</div>
             <h2 style="margin:0; display:flex; align-items:center; gap:12px; font-size:18px;">🛒 CESTA VACÍA</h2>
-            <div style="display:flex; gap:10px; margin-top:20px;">
-                <button style="background:#e74c3c; color:white; border:none; padding:10px; border-radius:6px; flex:1.5; font-weight:800; cursor:pointer; font-size:11px;" onclick="logout()">CERRAR SESIÓN</button>
-                <select style="background:#1c2026; color:white; border:none; padding:10px; border-radius:6px; flex:1; font-weight:800; font-size:11px; cursor:pointer;"><option>USD ($)</option><option>PYG (₲)</option><option>ARS ($)</option></select>
+            <div style="display:flex; gap:10px; margin-top:25px;">
+                <button style="background:#e74c3c; color:white; border:none; padding:10px; border-radius:6px; flex:1.5; font-weight:800; cursor:pointer; font-size:11px; font-family:inherit;" onclick="logout()">CERRAR SESIÓN</button>
+                <select style="background:#1c2026; color:white; border:none; padding:10px; border-radius:6px; flex:1; font-weight:800; font-size:11px; cursor:pointer; font-family:inherit;"><option>USD ($)</option><option>PYG (₲)</option><option>ARS ($)</option></select>
             </div>
         </div>
         <div class="cart-value-bar">VALOR DE CESTA: 0,00 USD</div>
@@ -119,47 +202,148 @@
         <aside>
             <div class="sidebar-container">
                 <div style="text-align:center; font-weight:900; color:var(--gold); font-size:11px; margin-bottom:25px; text-transform:uppercase;">─ 🧭 ¡EMPIEZA A COMPRAR! ─</div>
-                <a href="../" class="cat-item c-inicio"><img src="../tierra.png"> Inicio</a>
-                <a href="../ofertas-exclusivas/" class="cat-item c-ofertas"><img src="../ofertas.png"> Ofertas Exclusivas</a>
-                <a href="javascript:void(0)" class="cat-item c-rangos" onclick="toggleMenu('rangosMenu')" style="border-color:var(--c-rango-b); background:var(--c-rango-bg);"><img src="../rangos.png"> Rangos Exclusivos <span style="margin-left:auto; font-size:12px;">▼</span></a>
+                <a href="../" class="cat-item c-inicio"><img src="../tierra.png" loading="lazy"> Inicio</a>
+                <a href="../ofertas-exclusivas/" class="cat-item c-ofertas"><img src="../ofertas.png" loading="lazy"> Ofertas Exclusivas</a>
+                <a href="javascript:void(0)" class="cat-item c-rangos" onclick="toggleMenu('rangosMenu')" style="border-color:var(--c-rango-b); background:var(--c-rango-bg);"><img src="../rangos.png" loading="lazy"> Rangos Exclusivos <span style="margin-left:auto; font-size:12px;">▼</span></a>
                 <div class="submenu active" id="rangosMenu">
                     <a href="#" class="sub-link" style="color:var(--gold)">Permanentes</a>
                     <a href="../rangos-temporales/" class="sub-link">Temporales</a>
                 </div>
-                <a href="../regalos/" class="cat-item c-regalos"><img src="../regalos.png"> Regalos</a>
+                <a href="../regalos/" class="cat-item c-regalos"><img src="../regalos.png" loading="lazy"> Regalos</a>
 
                 <div class="donors-section">
                     <div style="text-align:center; font-weight:900; font-size:11px; color:var(--gold); text-transform:uppercase; margin-bottom:10px;">Top Donadores</div>
-                    <div class="donor-box"><img src="https://mc-heads.net/avatar/Steve/45" class="donor-avatar"><div class="donor-info"><span class="donor-title">Del Mes</span><span class="donor-name">Ninguno</span></div></div>
-                    <div class="donor-box"><img src="https://mc-heads.net/avatar/Steve/45" class="donor-avatar"><div class="donor-info"><span class="donor-title">Semana</span><span class="donor-name">Ninguno</span></div></div>
-                    <div class="donor-box"><img src="https://mc-heads.net/avatar/Steve/45" class="donor-avatar"><div class="donor-info"><span class="donor-title">Del Día</span><span class="donor-name">Ninguno</span></div></div>
+                    <div class="donor-box"><img src="https://mc-heads.net/avatar/Steve/45" class="donor-avatar" loading="lazy"><div class="donor-info"><span class="donor-title">Del Mes</span><span class="donor-name">Ninguno</span></div></div>
+                    <div class="donor-box"><img src="https://mc-heads.net/avatar/Steve/45" class="donor-avatar" loading="lazy"><div class="donor-info"><span class="donor-title">Semana</span><span class="donor-name">Ninguno</span></div></div>
+                    <div class="donor-box"><img src="https://mc-heads.net/avatar/Steve/45" class="donor-avatar" loading="lazy"><div class="donor-info"><span class="donor-title">Del Día</span><span class="donor-name">Ninguno</span></div></div>
                 </div>
             </div>
         </aside>
 
         <main>
-            <h2 style="color:var(--gold); text-transform:uppercase; font-weight:900; margin-bottom:25px; font-size:22px;">Rangos Permanentes</h2>
+            <h2 style="color:var(--gold); text-transform:uppercase; font-weight:900; margin-bottom:25px; font-size:22px; letter-spacing:1px;">Rangos Permanentes</h2>
             <div class="items-grid">
-                <div class="product-card"><div class="product-img-container"><img src="../elite.png"></div><div class="product-info"><h3 class="product-title">Rango ELITE</h3><div class="product-price">4.99 USD</div><button class="buy-btn">🛒 Comprar</button><div class="desc-item">✓ Beneficios Permanentes</div></div></div>
-                <div class="product-card"><div class="product-img-container"><img src="../ultimate.png"></div><div class="product-info"><h3 class="product-title">Rango ULTIMATE</h3><div class="product-price">9.99 USD</div><button class="buy-btn">🛒 Comprar</button><div class="desc-item">✓ Beneficios Permanentes</div></div></div>
-                <div class="product-card"><div class="product-img-container"><img src="../master.png"></div><div class="product-info"><h3 class="product-title">Rango MASTER</h3><div class="product-price">14.99 USD</div><button class="buy-btn">🛒 Comprar</button><div class="desc-item">✓ Beneficios Permanentes</div></div></div>
-                <div class="product-card"><div class="product-img-container"><img src="../omega.png"></div><div class="product-info"><h3 class="product-title">Rango OMEGA</h3><div class="product-price">19.99 USD</div><button class="buy-btn">🛒 Comprar</button><div class="desc-item">✓ Beneficios Permanentes</div></div></div>
-                <div class="product-card"><div class="product-img-container"><img src="../aurora.png"></div><div class="product-info"><h3 class="product-title">Rango AURORA</h3><div class="product-price">29.99 USD</div><button class="buy-btn">🛒 Comprar</button><div class="desc-item">✓ Beneficios Permanentes</div></div></div>
+                <!-- RANGO ELITE -->
+                <div class="product-card">
+                    <div class="product-img-container"><img src="../elite.png" loading="lazy"></div>
+                    <div class="product-info">
+                        <h3 class="product-title">Rango ELITE</h3>
+                        <div class="product-price">4.99 USD</div>
+                        <a href="#" target="_blank" class="buy-btn">🛒 Comprar</a> <!-- PON EL LINK DE ALLPAYS AQUI -->
+                        <div class="desc-item">✓ Beneficios Permanentes</div>
+                    </div>
+                </div>
+                
+                <!-- RANGO ULTIMATE -->
+                <div class="product-card">
+                    <div class="product-img-container"><img src="../ultimate.png" loading="lazy"></div>
+                    <div class="product-info">
+                        <h3 class="product-title">Rango ULTIMATE</h3>
+                        <div class="product-price">9.99 USD</div>
+                        <a href="#" target="_blank" class="buy-btn">🛒 Comprar</a> <!-- PON EL LINK DE ALLPAYS AQUI -->
+                        <div class="desc-item">✓ Beneficios Permanentes</div>
+                    </div>
+                </div>
+                
+                <!-- RANGO MASTER -->
+                <div class="product-card">
+                    <div class="product-img-container"><img src="../master.png" loading="lazy"></div>
+                    <div class="product-info">
+                        <h3 class="product-title">Rango MASTER</h3>
+                        <div class="product-price">14.99 USD</div>
+                        <a href="#" target="_blank" class="buy-btn">🛒 Comprar</a> <!-- PON EL LINK DE ALLPAYS AQUI -->
+                        <div class="desc-item">✓ Beneficios Permanentes</div>
+                    </div>
+                </div>
+                
+                <!-- RANGO OMEGA -->
+                <div class="product-card">
+                    <div class="product-img-container"><img src="../omega.png" loading="lazy"></div>
+                    <div class="product-info">
+                        <h3 class="product-title">Rango OMEGA</h3>
+                        <div class="product-price">19.99 USD</div>
+                        <a href="#" target="_blank" class="buy-btn">🛒 Comprar</a> <!-- PON EL LINK DE ALLPAYS AQUI -->
+                        <div class="desc-item">✓ Beneficios Permanentes</div>
+                    </div>
+                </div>
+
+                <!-- RANGO AURORA (CON EL LINK DE ALLPAYS QUE ME PASASTE) -->
+                <div class="product-card">
+                    <div class="product-img-container"><img src="../aurora.png" loading="lazy"></div>
+                    <div class="product-info">
+                        <h3 class="product-title">Rango AURORA</h3>
+                        <div class="product-price">29.99 USD</div>
+                        <a href="https://allpays.co/pay?payment_id=pay_RpPvHxYxmdIyewFagMhDM1GLBPdxWxUT" target="_blank" class="buy-btn">🛒 Comprar</a>
+                        <div class="desc-item">✓ Beneficios Permanentes</div>
+                    </div>
+                </div>
+
             </div>
         </main>
     </div>
 
-    <div id="nickModal"><div class="modal-content"><h2 class="modal-title">INICIAR SESIÓN</h2><div class="input-row"><input type="text" id="nick-input" class="modal-input" placeholder="Tu Nombre..." oninput="updateModalSkin()"></div><button class="modal-btn" onclick="saveNick()">INICIAR SESIÓN ❯</button></div></div>
+    <div id="nickModal">
+        <div class="modal-content">
+            <h2 class="modal-title" style="margin-bottom:10px;">INICIAR SESIÓN</h2>
+            <p class="modal-subtitle" style="color:#888; margin-bottom:25px; font-size:14px;">Introduce tu usuario de Minecraft</p>
+            <div class="input-row">
+                <input type="text" id="nick-input" class="modal-input" placeholder="Tu Nombre..." oninput="updateModalSkin()" maxlength="16" autocomplete="off">
+            </div>
+            <button class="modal-btn" onclick="saveNick()">INICIAR SESIÓN ❯</button>
+        </div>
+    </div>
 
     <script>
-        window.onload = function() { const nick = localStorage.getItem('mc_nick'); if (nick) applyLogin(nick); };
-        function logout() { localStorage.removeItem('mc_nick'); location.reload(); }
-        function applyLogin(nick) { document.getElementById('user-greeting').innerHTML = `Comprando como <strong>${nick}</strong>`; document.getElementById('user-avatar').src = `https://mc-heads.net/avatar/${nick}/45`; document.getElementById('cart-btn-header').style.display = 'flex'; }
-        function saveNick() { const nick = document.getElementById('nick-input').value.trim(); if (nick !== "") { localStorage.setItem('mc_nick', nick); applyLogin(nick); document.getElementById('nickModal').style.display = 'none'; } }
-        function toggleCart() { const dr = document.getElementById('cartDrawer'); dr.classList.toggle('active'); document.getElementById('cartOverlay').style.display = dr.classList.contains('active') ? 'block' : 'none'; }
-        function toggleMenu(id) { document.getElementById(id).classList.toggle('active'); }
-        function openNick() { document.getElementById('nickModal').style.display = 'flex'; }
-        window.onclick = function(e) { if (e.target == document.getElementById('nickModal')) document.getElementById('nickModal').style.display = 'none'; }
+        // Evitar inyección de código
+        function escapeHtml(str) {
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        window.onload = function() { 
+            const nick = localStorage.getItem('mc_nick'); 
+            if (nick) applyLogin(nick); 
+        };
+
+        function logout() { 
+            localStorage.removeItem('mc_nick'); 
+            location.reload(); 
+        }
+
+        function applyLogin(nick) { 
+            const safeNick = escapeHtml(nick);
+            document.getElementById('user-greeting').innerHTML = `Comprando como <strong>${safeNick}</strong>`; 
+            document.getElementById('user-avatar').src = `https://mc-heads.net/avatar/${encodeURIComponent(nick)}/45`; 
+            document.getElementById('user-action').innerText = "➜ Nick registrado";
+            document.getElementById('cart-btn-header').style.display = 'flex'; 
+        }
+
+        function saveNick() { 
+            const nick = document.getElementById('nick-input').value.trim(); 
+            if (nick !== "") { 
+                localStorage.setItem('mc_nick', nick); 
+                applyLogin(nick); 
+                document.getElementById('nickModal').style.display = 'none'; 
+            } 
+        }
+
+        function toggleCart() { 
+            const dr = document.getElementById('cartDrawer'); 
+            dr.classList.toggle('active'); 
+            document.getElementById('cartOverlay').style.display = dr.classList.contains('active') ? 'block' : 'none'; 
+        }
+
+        function toggleMenu(id) { 
+            document.getElementById(id).classList.toggle('active'); 
+        }
+        
+        function openNick() { 
+            document.getElementById('nickModal').style.display = 'flex'; 
+            document.getElementById('nick-input').focus();
+        }
+        
+        window.onclick = function(e) { 
+            if (e.target == document.getElementById('nickModal')) document.getElementById('nickModal').style.display = 'none'; 
+        }
     </script>
 </body>
 </html>
