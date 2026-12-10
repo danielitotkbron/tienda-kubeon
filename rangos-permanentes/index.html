@@ -46,7 +46,19 @@
             transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); color: white; font-weight: 700; font-size: 14px; }
         
         .nav-btn:hover { transform: scale(1.03); background: rgba(255, 255, 255, 0.15); }
-        .nav-btn img { width: 24px; height: 24px; object-fit: contain; flex-shrink: 0; }
+        .nav-btn:active { transform: scale(0.97); }
+
+        /* --- MAGIA PARA LOS ICONOS --- */
+        .nav-btn img, .nav-dropdown-header img { 
+            width: 24px; height: 24px; object-fit: contain; flex-shrink: 0; 
+            /* Esto prepara la animación 3D */
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+        /* Al pasar el mouse por el botón, el icono gira */
+        .nav-btn:hover img, .nav-dropdown:hover .nav-dropdown-header img { 
+            transform: rotateY(360deg) scale(1.1); 
+        }
         
         /* Acordeón de la barra de Apple */
         .nav-dropdown { flex: 1; min-width: 0; border-radius: 14px; overflow: hidden; box-sizing: border-box;
@@ -55,7 +67,7 @@
             transition: height 0.3s ease; height: 55px; }
         .nav-dropdown-header { height: 55px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 15px; cursor: pointer; color: white; font-weight: 700; font-size: 14px; }
         .nav-dropdown-header:hover { background: rgba(255, 255, 255, 0.05); }
-        .nav-dropdown-header img { width: 24px; height: 24px; object-fit: contain; flex-shrink: 0; }
+        
         .nav-dropdown-content { display: none; flex-direction: column; background: rgba(0,0,0,0.4); border-top: 1px solid rgba(255,255,255,0.05); }
         .nav-dropdown-content a { padding: 12px; color: #ccc; text-decoration: none; font-weight: 600; font-size: 13px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.05); transition: 0.2s; }
         .nav-dropdown-content a:hover { color: white; background: rgba(255,255,255,0.05); }
@@ -64,7 +76,8 @@
         .store-grid { max-width: 1200px; margin: 0 auto 100px; display: grid; grid-template-columns: 350px 1fr; gap: 30px; padding: 0 20px; }
         .sidebar-container { background: var(--bg-panel); border-radius: 10px; padding: 25px 15px; border: 1px solid rgba(255,255,255,0.03); }
         .cat-item { display: flex; align-items: center; padding: 22px 25px; border-radius: 8px; text-decoration: none; color: white; font-weight: 800; font-size: 16px; margin-bottom: 12px; transition: 0.2s; border-width: 1.5px; border-style: solid; box-sizing: border-box; }
-        .cat-item img { width: 32px; margin-right: 18px; }
+        .cat-item img { width: 32px; margin-right: 18px; transition: transform 0.3s ease; }
+        .cat-item:hover img { transform: scale(1.2); }
         .c-inicio { border-color: var(--c-inicio-b); background-color: var(--c-inicio-bg); }
         .c-ofertas { border-color: var(--c-oferta-b); background-color: var(--c-oferta-bg); }
         .c-rangos { border-color: var(--c-rango-b); background-color: var(--c-rango-bg); }
@@ -98,7 +111,8 @@
         .product-card { background: #111; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); transition: 0.3s; display: flex; flex-direction: column; position: relative; }
         .product-card:hover { transform: translateY(-5px); border-color: var(--purple-main); box-shadow: 0 10px 30px rgba(138,43,226,0.15); }
         .product-img-container { padding: 40px; text-align: center; background: radial-gradient(circle, rgba(138,43,226,0.12) 0%, transparent 70%); }
-        .product-img-container img { width: 140px; height: 140px; object-fit: contain; }
+        .product-img-container img { width: 140px; height: 140px; object-fit: contain; transition: transform 0.4s ease; }
+        .product-card:hover .product-img-container img { transform: scale(1.1) rotate(5deg); }
         .product-info { padding: 25px; flex: 1; display: flex; flex-direction: column; background: var(--bg-panel); border-top: 1px solid rgba(255,255,255,0.05); }
         .product-title { font-size: 18px; font-weight: 900; text-align: center; text-transform: uppercase; margin: 0 0 15px; }
         .product-price { background: rgba(0,0,0,0.5); padding: 10px 20px; border-radius: 5px; font-weight: 900; color: var(--gold); margin: 0 auto 20px; font-size: 20px; border: 1px solid rgba(255,255,255,0.05); }
@@ -144,15 +158,12 @@
     <!-- BARRA DE VIDRIO ESTILO APPLE -->
     <div class="apple-nav-container">
         <div class="apple-nav">
-            <!-- Botón Inicio -->
             <a href="../" class="nav-btn">
                 <img src="../tierra.png"> Inicio
             </a>
-            <!-- Botón Ofertas -->
             <a href="../ofertas-exclusivas/" class="nav-btn">
                 <img src="../ofertas.png"> Ofertas
             </a>
-            <!-- Botón Rangos (Acordeón) -->
             <div class="nav-dropdown" style="height: 55px;">
                 <div onclick="var m=this.nextElementSibling; var c=this.parentElement; if(m.style.display==='none'){m.style.display='flex';c.style.height='auto';}else{m.style.display='none';c.style.height='55px';}" class="nav-dropdown-header">
                     <img src="../rangos.png"> 
@@ -164,7 +175,6 @@
                     <a href="../rangos-temporales/">Temporales</a>
                 </div>
             </div>
-            <!-- Botón Survival (Acordeón) -->
             <div class="nav-dropdown" style="height: 55px;">
                 <div onclick="var m=this.nextElementSibling; var c=this.parentElement; if(m.style.display==='none'){m.style.display='flex';c.style.height='auto';}else{m.style.display='none';c.style.height='55px';}" class="nav-dropdown-header">
                     <img src="../survival.png"> 
@@ -177,7 +187,6 @@
                     <a href="../llaves/">Llaves</a>
                 </div>
             </div>
-            <!-- Botón Regalos -->
             <a href="../regalos/" class="nav-btn">
                 <img src="../regalos.png"> Regalos
             </a>
@@ -267,7 +276,7 @@
                     </div>
                 </div>
 
-                <!-- RANGO AURORA (CON EL LINK DE ALLPAYS QUE ME PASASTE) -->
+                <!-- RANGO AURORA -->
                 <div class="product-card">
                     <div class="product-img-container"><img src="../aurora.png" loading="lazy"></div>
                     <div class="product-info">
