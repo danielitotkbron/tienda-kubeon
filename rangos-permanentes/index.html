@@ -40,34 +40,50 @@
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
             box-sizing: border-box; }
         
+        /* --- ESTILOS DE LOS BOTONES --- */
         .nav-btn { flex: 1; min-width: 0; height: 55px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 15px; text-decoration: none; border-radius: 14px; box-sizing: border-box;
             background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1);
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
             transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); color: white; font-weight: 700; font-size: 14px; }
         
-        .nav-btn:hover { transform: scale(1.03); background: rgba(255, 255, 255, 0.15); }
-        .nav-btn:active { transform: scale(0.97); }
+        /* Se agranda más al pasar el mouse */
+        .nav-btn:hover { 
+            transform: scale(1.06); 
+            background: rgba(255, 255, 255, 0.15); 
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Se achica un poquito al hacer clic */
+        .nav-btn:active { 
+            transform: scale(0.95); 
+        }
+        
+        /* --- ANIMACIÓN DEL GIRO INFINITO DE LOS ICONOS --- */
+        @keyframes girarSiempre {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
 
-        /* --- MAGIA PARA LOS ICONOS --- */
         .nav-btn img, .nav-dropdown-header img { 
             width: 24px; height: 24px; object-fit: contain; flex-shrink: 0; 
-            /* Esto prepara la animación 3D */
-            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            transform-style: preserve-3d;
-        }
-        /* Al pasar el mouse por el botón, el icono gira */
-        .nav-btn:hover img, .nav-dropdown:hover .nav-dropdown-header img { 
-            transform: rotateY(360deg) scale(1.1); 
+            /* Esto hace que giren para siempre (4s de duración, lineal, infinito) */
+            animation: girarSiempre 4s linear infinite; 
         }
         
         /* Acordeón de la barra de Apple */
         .nav-dropdown { flex: 1; min-width: 0; border-radius: 14px; overflow: hidden; box-sizing: border-box;
             background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1);
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-            transition: height 0.3s ease; height: 55px; }
-        .nav-dropdown-header { height: 55px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 15px; cursor: pointer; color: white; font-weight: 700; font-size: 14px; }
-        .nav-dropdown-header:hover { background: rgba(255, 255, 255, 0.05); }
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); height: 55px; }
         
+        /* Efecto hover para el botón de acordeón */
+        .nav-dropdown:hover {
+            transform: scale(1.06);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+        
+        .nav-dropdown-header { height: 55px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 15px; cursor: pointer; color: white; font-weight: 700; font-size: 14px; }
         .nav-dropdown-content { display: none; flex-direction: column; background: rgba(0,0,0,0.4); border-top: 1px solid rgba(255,255,255,0.05); }
         .nav-dropdown-content a { padding: 12px; color: #ccc; text-decoration: none; font-weight: 600; font-size: 13px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.05); transition: 0.2s; }
         .nav-dropdown-content a:hover { color: white; background: rgba(255,255,255,0.05); }
