@@ -40,60 +40,72 @@
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
             box-sizing: border-box; }
         
-        /* --- ESTILOS DE LOS BOTONES --- */
-        .nav-btn { flex: 1; min-width: 0; height: 55px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 15px; text-decoration: none; border-radius: 14px; box-sizing: border-box;
-            background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1);
+        /* --- ESTILOS DE LOS BOTONES (LIQUID GLASS) --- */
+        .nav-btn, .nav-dropdown { 
+            flex: 1; 
+            min-width: 0; 
+            height: 55px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 10px; 
+            padding: 0 15px; 
+            text-decoration: none; 
+            border-radius: 14px; 
+            box-sizing: border-box;
+            background: rgba(255, 255, 255, 0.08); 
+            border: 1px solid rgba(255, 255, 255, 0.1);
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); color: white; font-weight: 700; font-size: 14px; }
+            color: white; 
+            font-weight: 700; 
+            font-size: 14px;
+            cursor: pointer;
+            /* La curva cubic-bezier hace el efecto de gelatina/vidrio líquido */
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); 
+            transform-origin: center;
+        }
         
-        /* Se agranda más al pasar el mouse */
-        .nav-btn:hover { 
-            transform: scale(1.06); 
+        .nav-dropdown { flex-direction: column; justify-content: flex-start; overflow: hidden; }
+        .nav-dropdown-header { width: 100%; height: 55px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .nav-dropdown-header span { transition: transform 0.3s ease; }
+
+        /* Efecto al pasar el mouse (Se agranda) */
+        .nav-btn:hover, .nav-dropdown:hover { 
+            transform: scale(1.08); 
             background: rgba(255, 255, 255, 0.15); 
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-        }
-        
-        /* Se achica un poquito al hacer clic */
-        .nav-btn:active { 
-            transform: scale(0.95); 
-        }
-        
-        /* --- ANIMACIÓN DEL GIRO INFINITO DE LOS ICONOS --- */
-        @keyframes girarSiempre {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            z-index: 10;
         }
 
+        /* Efecto al hacer clic/tocar (Se achica un poquito simulando presión) */
+        .nav-btn:active, .nav-dropdown:active { 
+            transform: scale(0.92); 
+            transition: all 0.1s ease; 
+            background: rgba(255, 255, 255, 0.2); 
+        }
+
+        /* --- ICONOS (Sin giro, solo se agrandan al hacer hover) --- */
         .nav-btn img, .nav-dropdown-header img { 
-            width: 24px; height: 24px; object-fit: contain; flex-shrink: 0; 
-            /* Esto hace que giren para siempre (4s de duración, lineal, infinito) */
-            animation: girarSiempre 4s linear infinite; 
+            width: 24px; 
+            height: 24px; 
+            object-fit: contain; 
+            flex-shrink: 0; 
+            transition: transform 0.4s ease; 
+        }
+        .nav-btn:hover img, .nav-dropdown:hover img { 
+            transform: scale(1.15); 
         }
         
-        /* Acordeón de la barra de Apple */
-        .nav-dropdown { flex: 1; min-width: 0; border-radius: 14px; overflow: hidden; box-sizing: border-box;
-            background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); height: 55px; }
-        
-        /* Efecto hover para el botón de acordeón */
-        .nav-dropdown:hover {
-            transform: scale(1.06);
-            background: rgba(255, 255, 255, 0.15);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-        }
-        
-        .nav-dropdown-header { height: 55px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 15px; cursor: pointer; color: white; font-weight: 700; font-size: 14px; }
-        .nav-dropdown-content { display: none; flex-direction: column; background: rgba(0,0,0,0.4); border-top: 1px solid rgba(255,255,255,0.05); }
+        /* Acordeón contenido */
+        .nav-dropdown-content { display: none; flex-direction: column; width: 100%; background: rgba(0,0,0,0.5); border-top: 1px solid rgba(255,255,255,0.05); }
         .nav-dropdown-content a { padding: 12px; color: #ccc; text-decoration: none; font-weight: 600; font-size: 13px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.05); transition: 0.2s; }
-        .nav-dropdown-content a:hover { color: white; background: rgba(255,255,255,0.05); }
+        .nav-dropdown-content a:hover { color: white; background: rgba(255,255,255,0.1); }
 
         /* --- LAYOUT --- */
         .store-grid { max-width: 1200px; margin: 0 auto 100px; display: grid; grid-template-columns: 350px 1fr; gap: 30px; padding: 0 20px; }
         .sidebar-container { background: var(--bg-panel); border-radius: 10px; padding: 25px 15px; border: 1px solid rgba(255,255,255,0.03); }
         .cat-item { display: flex; align-items: center; padding: 22px 25px; border-radius: 8px; text-decoration: none; color: white; font-weight: 800; font-size: 16px; margin-bottom: 12px; transition: 0.2s; border-width: 1.5px; border-style: solid; box-sizing: border-box; }
-        .cat-item img { width: 32px; margin-right: 18px; transition: transform 0.3s ease; }
-        .cat-item:hover img { transform: scale(1.2); }
+        .cat-item img { width: 32px; margin-right: 18px; }
         .c-inicio { border-color: var(--c-inicio-b); background-color: var(--c-inicio-bg); }
         .c-ofertas { border-color: var(--c-oferta-b); background-color: var(--c-oferta-bg); }
         .c-rangos { border-color: var(--c-rango-b); background-color: var(--c-rango-bg); }
@@ -127,13 +139,13 @@
         .product-card { background: #111; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); transition: 0.3s; display: flex; flex-direction: column; position: relative; }
         .product-card:hover { transform: translateY(-5px); border-color: var(--purple-main); box-shadow: 0 10px 30px rgba(138,43,226,0.15); }
         .product-img-container { padding: 40px; text-align: center; background: radial-gradient(circle, rgba(138,43,226,0.12) 0%, transparent 70%); }
-        .product-img-container img { width: 140px; height: 140px; object-fit: contain; transition: transform 0.4s ease; }
-        .product-card:hover .product-img-container img { transform: scale(1.1) rotate(5deg); }
+        .product-img-container img { width: 140px; height: 140px; object-fit: contain; }
         .product-info { padding: 25px; flex: 1; display: flex; flex-direction: column; background: var(--bg-panel); border-top: 1px solid rgba(255,255,255,0.05); }
         .product-title { font-size: 18px; font-weight: 900; text-align: center; text-transform: uppercase; margin: 0 0 15px; }
         .product-price { background: rgba(0,0,0,0.5); padding: 10px 20px; border-radius: 5px; font-weight: 900; color: var(--gold); margin: 0 auto 20px; font-size: 20px; border: 1px solid rgba(255,255,255,0.05); }
-        .buy-btn { background: var(--green-buy); color: black; border: none; padding: 14px; border-radius: 8px; width: 100%; font-weight: 900; cursor: pointer; text-transform: uppercase; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.2s; text-decoration: none; box-sizing: border-box; font-family: inherit; }
-        .buy-btn:hover { filter: brightness(1.1); box-shadow: 0 0 15px rgba(46, 204, 113, 0.3); transform: scale(1.02); }
+        .buy-btn { background: var(--green-buy); color: black; border: none; padding: 14px; border-radius: 8px; width: 100%; font-weight: 900; cursor: pointer; text-transform: uppercase; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 10px; transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); text-decoration: none; box-sizing: border-box; font-family: inherit; }
+        .buy-btn:hover { filter: brightness(1.1); box-shadow: 0 0 15px rgba(46, 204, 113, 0.3); transform: scale(1.05); }
+        .buy-btn:active { transform: scale(0.95); transition: all 0.1s ease; }
         .desc-item { background: rgba(255,255,255,0.01); margin-top: 10px; padding: 12px; border-radius: 6px; font-size: 12px; color: #999; display: flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,0.02); }
 
         #nickModal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); display: none; align-items: center; justify-content: center; z-index: 4000; backdrop-filter: blur(5px); }
@@ -180,22 +192,24 @@
             <a href="../ofertas-exclusivas/" class="nav-btn">
                 <img src="../ofertas.png"> Ofertas
             </a>
-            <div class="nav-dropdown" style="height: 55px;">
-                <div onclick="var m=this.nextElementSibling; var c=this.parentElement; if(m.style.display==='none'){m.style.display='flex';c.style.height='auto';}else{m.style.display='none';c.style.height='55px';}" class="nav-dropdown-header">
+            <!-- Acordeón Rangos -->
+            <div class="nav-dropdown" id="dropdown-rangos">
+                <div onclick="var m=this.nextElementSibling; var c=this.parentElement; if(m.style.display==='none'){m.style.display='flex';c.style.height='auto';c.style.transform='scale(1.08)';}else{m.style.display='none';c.style.height='55px';c.style.transform='scale(1)';}" class="nav-dropdown-header">
                     <img src="../rangos.png"> 
                     <span style="flex-grow: 1; text-align: center;">Rangos</span>
-                    <span style="font-size: 10px;">▼</span>
+                    <span class="arrow" style="font-size: 10px; transition: 0.3s;">▼</span>
                 </div>
                 <div class="nav-dropdown-content">
                     <a href="#">Permanentes</a>
                     <a href="../rangos-temporales/">Temporales</a>
                 </div>
             </div>
-            <div class="nav-dropdown" style="height: 55px;">
-                <div onclick="var m=this.nextElementSibling; var c=this.parentElement; if(m.style.display==='none'){m.style.display='flex';c.style.height='auto';}else{m.style.display='none';c.style.height='55px';}" class="nav-dropdown-header">
+            <!-- Acordeón Survival -->
+            <div class="nav-dropdown" id="dropdown-survival">
+                <div onclick="var m=this.nextElementSibling; var c=this.parentElement; if(m.style.display==='none'){m.style.display='flex';c.style.height='auto';c.style.transform='scale(1.08)';}else{m.style.display='none';c.style.height='55px';c.style.transform='scale(1)';}" class="nav-dropdown-header">
                     <img src="../survival.png"> 
                     <span style="flex-grow: 1; text-align: center;">Survival</span>
-                    <span style="font-size: 10px;">▼</span>
+                    <span class="arrow" style="font-size: 10px; transition: 0.3s;">▼</span>
                 </div>
                 <div class="nav-dropdown-content">
                     <a href="../comandos/">Comandos</a>
@@ -254,7 +268,7 @@
                     <div class="product-info">
                         <h3 class="product-title">Rango ELITE</h3>
                         <div class="product-price">4.99 USD</div>
-                        <a href="#" target="_blank" class="buy-btn">🛒 Comprar</a> <!-- PON EL LINK DE ALLPAYS AQUI -->
+                        <a href="#" target="_blank" class="buy-btn">🛒 Comprar</a>
                         <div class="desc-item">✓ Beneficios Permanentes</div>
                     </div>
                 </div>
@@ -265,7 +279,7 @@
                     <div class="product-info">
                         <h3 class="product-title">Rango ULTIMATE</h3>
                         <div class="product-price">9.99 USD</div>
-                        <a href="#" target="_blank" class="buy-btn">🛒 Comprar</a> <!-- PON EL LINK DE ALLPAYS AQUI -->
+                        <a href="#" target="_blank" class="buy-btn">🛒 Comprar</a>
                         <div class="desc-item">✓ Beneficios Permanentes</div>
                     </div>
                 </div>
@@ -276,7 +290,7 @@
                     <div class="product-info">
                         <h3 class="product-title">Rango MASTER</h3>
                         <div class="product-price">14.99 USD</div>
-                        <a href="#" target="_blank" class="buy-btn">🛒 Comprar</a> <!-- PON EL LINK DE ALLPAYS AQUI -->
+                        <a href="#" target="_blank" class="buy-btn">🛒 Comprar</a>
                         <div class="desc-item">✓ Beneficios Permanentes</div>
                     </div>
                 </div>
@@ -287,7 +301,7 @@
                     <div class="product-info">
                         <h3 class="product-title">Rango OMEGA</h3>
                         <div class="product-price">19.99 USD</div>
-                        <a href="#" target="_blank" class="buy-btn">🛒 Comprar</a> <!-- PON EL LINK DE ALLPAYS AQUI -->
+                        <a href="#" target="_blank" class="buy-btn">🛒 Comprar</a>
                         <div class="desc-item">✓ Beneficios Permanentes</div>
                     </div>
                 </div>
@@ -319,7 +333,6 @@
     </div>
 
     <script>
-        // Evitar inyección de código
         function escapeHtml(str) {
             return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         }
