@@ -31,15 +31,69 @@
         #cart-btn-header { display: none; }
 
         /* --- BARRA DE NAVEGACIÓN ESTILO APPLE (VIDRIO) --- */
-        .apple-nav-container { max-width: 1200px; margin: 20px auto 30px; padding: 0 20px; box-sizing: border-box; }
-        .apple-nav-title { font-size: 22px; font-weight: 900; color: white; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
-        .apple-nav { display: flex; gap: 10px; width: 100%; padding: 8px; border-radius: 20px;
+        .apple-nav-container { 
+            max-width: 1200px; margin: 20px auto 30px; padding: 0 20px; box-sizing: border-box;
+            position: sticky; top: 20px; z-index: 900; /* Se queda pegada arriba */
+            display: flex; justify-content: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .apple-nav { 
+            display: flex; gap: 10px; width: 100%; padding: 8px; border-radius: 20px;
             background: rgba(0, 0, 0, 0.4); 
             backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.08);
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-            box-sizing: border-box; }
-        
+            box-sizing: border-box; 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+        }
+
+        /* MAGIA: Cuando bajas, la barra se achica (Clase .shrink aplicada por JS) */
+        .apple-nav-container.shrink .apple-nav {
+            width: 60%; /* O el ancho que prefieras cuando está achicado */
+            padding: 5px;
+            background: rgba(0, 0, 0, 0.6); 
+        }
+        .apple-nav-container.shrink .nav-btn span,
+        .apple-nav-container.shrink .nav-dropdown-header span:not(.arrow) {
+            display: none; /* Oculta los textos cuando está achicado */
+        }
+        .apple-nav-container.shrink .nav-btn, 
+        .apple-nav-container.shrink .nav-dropdown {
+            padding: 0 10px;
+            justify-content: center;
+        }
+        .apple-nav-container.shrink .nav-dropdown-header {
+            padding: 0;
+            gap: 0;
+        }
+        .apple-nav-container.shrink .nav-dropdown-header .arrow {
+            display: none; /* Oculta las flechitas */
+        }
+
+        /* MAGIA: Si pasas el mouse cuando está achicado, se vuelve a abrir */
+        .apple-nav-container.shrink:hover .apple-nav {
+            width: 100%;
+            padding: 8px;
+            background: rgba(0, 0, 0, 0.4); 
+        }
+        .apple-nav-container.shrink:hover .nav-btn span,
+        .apple-nav-container.shrink:hover .nav-dropdown-header span:not(.arrow) {
+            display: block;
+        }
+        .apple-nav-container.shrink:hover .nav-btn, 
+        .apple-nav-container.shrink:hover .nav-dropdown {
+            padding: 0 15px;
+        }
+        .apple-nav-container.shrink:hover .nav-dropdown-header {
+            padding: 0 15px;
+            gap: 10px;
+        }
+        .apple-nav-container.shrink:hover .nav-dropdown-header .arrow {
+            display: block;
+        }
+
         /* --- ESTILOS DE LOS BOTONES (LIQUID GLASS) --- */
         .nav-btn, .nav-dropdown { 
             flex: 1; 
@@ -60,16 +114,14 @@
             font-weight: 700; 
             font-size: 14px;
             cursor: pointer;
-            /* La curva cubic-bezier hace el efecto de gelatina/vidrio líquido */
-            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); 
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); 
             transform-origin: center;
         }
         
         .nav-dropdown { flex-direction: column; justify-content: flex-start; overflow: hidden; }
         .nav-dropdown-header { width: 100%; height: 55px; display: flex; align-items: center; justify-content: center; gap: 10px; }
-        .nav-dropdown-header span { transition: transform 0.3s ease; }
 
-        /* Efecto al pasar el mouse (Se agranda) */
+        /* Efecto al pasar el mouse */
         .nav-btn:hover, .nav-dropdown:hover { 
             transform: scale(1.08); 
             background: rgba(255, 255, 255, 0.15); 
@@ -77,19 +129,16 @@
             z-index: 10;
         }
 
-        /* Efecto al hacer clic/tocar (Se achica un poquito simulando presión) */
+        /* Efecto al hacer clic/tocar */
         .nav-btn:active, .nav-dropdown:active { 
             transform: scale(0.92); 
             transition: all 0.1s ease; 
             background: rgba(255, 255, 255, 0.2); 
         }
 
-        /* --- ICONOS (Sin giro, solo se agrandan al hacer hover) --- */
+        /* --- ICONOS --- */
         .nav-btn img, .nav-dropdown-header img { 
-            width: 24px; 
-            height: 24px; 
-            object-fit: contain; 
-            flex-shrink: 0; 
+            width: 24px; height: 24px; object-fit: contain; flex-shrink: 0; 
             transition: transform 0.4s ease; 
         }
         .nav-btn:hover img, .nav-dropdown:hover img { 
@@ -163,6 +212,7 @@
             .cart-drawer { width: 100%; right: -100%; }
             .apple-nav { flex-wrap: wrap; }
             .nav-btn, .nav-dropdown { min-width: 45%; }
+            .apple-nav-container.shrink .apple-nav { width: 90%; }
         }
     </style>
 </head>
@@ -183,17 +233,17 @@
         </div>
     </header>
 
-    <!-- BARRA DE VIDRIO ESTILO APPLE -->
-    <div class="apple-nav-container">
+    <!-- BARRA DE VIDRIO ESTILO APPLE (Añadido ID para JS) -->
+    <div class="apple-nav-container" id="dynamicNav">
         <div class="apple-nav">
             <a href="../" class="nav-btn">
-                <img src="../tierra.png"> Inicio
+                <img src="../tierra.png"> <span>Inicio</span>
             </a>
             <a href="../ofertas-exclusivas/" class="nav-btn">
-                <img src="../ofertas.png"> Ofertas
+                <img src="../ofertas.png"> <span>Ofertas</span>
             </a>
             <!-- Acordeón Rangos -->
-            <div class="nav-dropdown" id="dropdown-rangos">
+            <div class="nav-dropdown">
                 <div onclick="var m=this.nextElementSibling; var c=this.parentElement; if(m.style.display==='none'){m.style.display='flex';c.style.height='auto';c.style.transform='scale(1.08)';}else{m.style.display='none';c.style.height='55px';c.style.transform='scale(1)';}" class="nav-dropdown-header">
                     <img src="../rangos.png"> 
                     <span style="flex-grow: 1; text-align: center;">Rangos</span>
@@ -205,7 +255,7 @@
                 </div>
             </div>
             <!-- Acordeón Survival -->
-            <div class="nav-dropdown" id="dropdown-survival">
+            <div class="nav-dropdown">
                 <div onclick="var m=this.nextElementSibling; var c=this.parentElement; if(m.style.display==='none'){m.style.display='flex';c.style.height='auto';c.style.transform='scale(1.08)';}else{m.style.display='none';c.style.height='55px';c.style.transform='scale(1)';}" class="nav-dropdown-header">
                     <img src="../survival.png"> 
                     <span style="flex-grow: 1; text-align: center;">Survival</span>
@@ -218,7 +268,7 @@
                 </div>
             </div>
             <a href="../regalos/" class="nav-btn">
-                <img src="../regalos.png"> Regalos
+                <img src="../regalos.png"> <span>Regalos</span>
             </a>
         </div>
     </div>
@@ -382,6 +432,17 @@
         window.onclick = function(e) { 
             if (e.target == document.getElementById('nickModal')) document.getElementById('nickModal').style.display = 'none'; 
         }
+
+        // --- LÓGICA DE SCROLL (LA MAGIA) ---
+        window.addEventListener('scroll', function() {
+            const navContainer = document.getElementById('dynamicNav');
+            // Si bajamos más de 150 píxeles, añadimos la clase 'shrink'
+            if (window.scrollY > 150) {
+                navContainer.classList.add('shrink');
+            } else {
+                navContainer.classList.remove('shrink');
+            }
+        });
     </script>
 </body>
 </html>
